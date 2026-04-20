@@ -1,0 +1,116 @@
+/* src/index.css
+ * ─────────────────────────────────────────────────────────────
+ * This is the ONLY CSS file you need. It does three things:
+ *
+ *  1. Loads Google Fonts (Inter + JetBrains Mono)
+ *  2. Imports Tailwind v4 (generates all utility classes)
+ *  3. Defines @custom-variant for manual dark mode (class-based)
+ *  4. Defines CSS variables for light AND dark themes
+ *
+ * HOW DARK MODE WORKS IN TAILWIND v4:
+ *   - We use @custom-variant dark so that dark: classes
+ *     activate when the <html> element has class="dark"
+ *   - ThemeContext.jsx adds/removes that class on <html>
+ *   - This matches the official Tailwind v4 docs approach
+ *
+ * HOW TO CHANGE COLOURS:
+ *   - Light theme: edit the :root block below
+ *   - Dark theme: edit the .dark block below
+ *   - Brand teal: edit --color-brand-* in @theme
+ * ─────────────────────────────────────────────────────────────
+ */
+
+/* Load fonts from Google — Inter for UI, JetBrains Mono for numbers/codes */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+/* Tailwind v4 — all utilities are generated from this single import */
+@import "tailwindcss";
+
+/* ── Dark mode via class on <html> ─────────────────────────── */
+/* This is the Tailwind v4 way. It means dark:bg-slate-900 etc. */
+/* only activates when <html class="dark"> is set.             */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ── Brand colour tokens — generates bg-brand-*, text-brand-* */
+/* Change the hex values here to rebrand the entire app        */
+@theme {
+  --color-brand-50:  #e6f9fb;
+  --color-brand-100: #b3eef4;
+  --color-brand-200: #80e2ec;
+  --color-brand-300: #4dd7e5;
+  --color-brand-400: #26cedd;
+  --color-brand-500: #00C2CB;   /* ← main brand colour, change this */
+  --color-brand-600: #00a8b0;
+  --color-brand-700: #008a91;
+  --color-brand-800: #006c72;
+  --color-brand-900: #004f53;
+
+  /* Font families */
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+/* ── CSS Variables — Light theme (default) ─────────────────── */
+/* These switch automatically when .dark is on <html>          */
+:root {
+  /* Page backgrounds */
+  --bg:         #F4F6F9;        /* main page background */
+  --bg-card:    #FFFFFF;        /* cards, modals, panels */
+  --bg-sidebar: #FFFFFF;        /* sidebar background */
+  --bg-topbar:  #FFFFFF;        /* top navigation bar */
+  --bg-input:   #F4F6F9;        /* form inputs */
+  --bg-hover:   #EEF2F7;        /* hover states */
+
+  /* Borders */
+  --border:     #E2E8F0;        /* all borders */
+
+  /* Text */
+  --text:       #0F172A;        /* primary text */
+  --text-muted: #64748B;        /* secondary/muted text */
+  --text-subtle:#94A3B8;        /* placeholder, hints */
+
+  /* Shadows */
+  --shadow:     0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.04);
+  --shadow-md:  0 4px 16px rgba(0,0,0,0.10);
+}
+
+/* ── CSS Variables — Dark theme ────────────────────────────── */
+/* Applied when <html class="dark"> */
+.dark {
+  --bg:         #000000;
+  --bg-card:    #0a0a0a;
+  --bg-sidebar: #000000;
+  --bg-topbar:  #0a0a0a;
+  --bg-input:   #000000;
+  --bg-hover:   rgba(255,255,255,0.08);
+  --border:     rgba(255,255,255,0.12);
+  --text:       #f5f5f5;
+  --text-muted: #b0b0b0;
+  --text-subtle:#808080;
+  --shadow:     0 1px 3px rgba(0,0,0,0.6);
+  --shadow-md:  0 4px 16px rgba(0,0,0,0.8);
+}
+
+/* ── Base resets ───────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  font-family: var(--font-sans);
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+/* ── Custom scrollbar (thin, matches theme) ─────────────────── */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-subtle); }
+
+/* ── Focus ring (accessibility) ────────────────────────────── */
+*:focus-visible {
+  outline: 2px solid #00C2CB;
+  outline-offset: 2px;
+}

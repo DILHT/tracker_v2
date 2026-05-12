@@ -21,7 +21,10 @@ export const updateIssue    = (id, data)    => api.put(`/issues/${id}`, data).th
 export const deleteIssue    = (id)          => api.delete(`/issues/${id}`).then(r => r.data)
 export const fetchDashboardStats = ()       => api.get('/dashboard/stats').then(r => r.data)
 export const fetchDepartmentStats = ()      => api.get('/dashboard/department-stats').then(r => r.data)
-export const seedData       = ()            => api.post('/import/seed').then(r => r.data)
+// Only available in development
+export const seedData       = import.meta.env.DEV 
+  ? () => api.post('/import/seed').then(r => r.data)
+  : () => Promise.reject(new Error('Seed data only available in development'))
 
 export const exportExcel = async (department = null, opts = {}) => {
   const { data: { session } } = await supabase.auth.getSession()

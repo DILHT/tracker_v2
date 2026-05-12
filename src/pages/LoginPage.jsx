@@ -78,7 +78,7 @@ export default function LoginPage() {
           <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-brand-500 mb-4">
             <Shield size={28} className="text-white" />
           </div>
-          <h1 className="text-2xl font-bold text-[var(--text)]">USCSSACO</h1>
+          <h1 className="text-2xl font-bold text-[var(--text)]">UCSSACO</h1>
           <p className="text-sm text-[var(--text-muted)] mt-1">Issue Resolution Tracker</p>
           <p className="text-xs text-[var(--text-subtle)] mt-0.5">Risk &amp; Compliance Department</p>
         </div>
@@ -205,8 +205,8 @@ export default function LoginPage() {
           </form>
         </div>
 
-        <p className="text-center text-xs text-[var(--text-subtle)] mt-6">
-          USCSSACO Internal Tool · Risk &amp; Compliance Department<br />
+        <p className="text-center text-xs text-(--text-subtle) mt-6">
+          UCSSACO Internal Tool · Risk &amp; Compliance Department<br />
           Contact your system administrator for access issues
         </p>
       </motion.div>

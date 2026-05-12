@@ -19,7 +19,7 @@ export const DEPARTMENTS = [
   'Infrastructure',
   'Marketing & Communications',
   'Branch Networks',
-  'Executive & Management',
+  'Consolidated Audit log',
   'Risk & Compliance',
 ]
 

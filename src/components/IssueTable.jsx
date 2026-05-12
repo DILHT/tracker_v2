@@ -20,7 +20,7 @@ import { useNavigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { isAfter, parseISO } from 'date-fns'
 import { RotateCcw, Clock } from 'lucide-react'
-import { RISK_COLORS, STATUS_COLORS, RISK_TAILWIND, STATUS_TAILWIND } from '@/utils/constants'
+import { RISK_TAILWIND, STATUS_TAILWIND } from '@/utils/constants'
 
 // Issues with this status are considered closed (not overdue)
 const CLOSED_STATUSES = ['Closed – Verified', 'Management Accepted Risk']
@@ -76,8 +76,6 @@ export default function IssueTable({ issues, onEdit, onDelete }) {
         <motion.tbody variants={tableVariants} initial="hidden" animate="show">
           {issues.map(issue => {
             const overdue = isOverdue(issue)
-            const rc = RISK_COLORS[issue.risk_rating] || RISK_COLORS.informational
-            const sc = STATUS_COLORS[issue.status] || { bg: '#555', text: '#fff' }
             const riskClass = RISK_TAILWIND[issue.risk_rating] || 'bg-slate-100 text-slate-600'
             const statusClass = STATUS_TAILWIND[issue.status] || 'bg-slate-100 text-slate-600'
 

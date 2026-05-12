@@ -5,12 +5,12 @@
 // and free text search (matches title, ref, description).
 // ─────────────────────────────────────────────────────────────
 
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { motion } from 'framer-motion'
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
-import { Plus, Search, Download } from 'lucide-react'
+import { Plus, Search, Download, Upload } from 'lucide-react'
 import toast from 'react-hot-toast'
-import { fetchIssues, createIssue, updateIssue, deleteIssue, exportExcel } from '@/utils/api'
+import { fetchIssues, createIssue, updateIssue, deleteIssue, exportExcel, importIssuesExcel } from '@/utils/api'
 import { DEPARTMENTS, STATUSES, RISK_RATINGS } from '@/utils/constants'
 import IssueTable from '@/components/IssueTable'
 import IssueForm from '@/components/IssueForm'
@@ -24,6 +24,7 @@ const filterSelectClass = `
 
 export default function IssuesPage() {
   const qc = useQueryClient()
+  const fileInputRef = useRef(null)
 
   // Filter state — all start empty (meaning "show all")
   const [filters, setFilters] = useState({
@@ -60,6 +61,28 @@ export default function IssuesPage() {
     onError: () => toast.error('Failed to delete'),
   })
 
+  const importMut = useMutation({
+    mutationFn: importIssuesExcel,
+    onSuccess: (result) => {
+      qc.invalidateQueries()
+      const summary = [
+        `${result.created} created`,
+        `${result.updated} updated`,
+        `${result.skipped} skipped`,
+      ].join(' · ')
+      toast.success(summary)
+      if (result.errors?.length) {
+        toast.error(`Some rows could not be imported (${result.errors.length})`)
+      }
+      if (fileInputRef.current) fileInputRef.current.value = ''
+    },
+    onError: (error) => {
+      const message = error?.response?.data?.detail || 'Import failed'
+      toast.error(message)
+      if (fileInputRef.current) fileInputRef.current.value = ''
+    },
+  })
+
   const setF = (k, v) => setFilters(f => ({ ...f, [k]: v }))
   const hasFilters = Object.values(filters).some(Boolean)
 
@@ -78,6 +101,23 @@ export default function IssuesPage() {
           </p>
         </div>
         <div className="flex gap-2">
+          <input
+            ref={fileInputRef}
+            type="file"
+            accept=".xlsx,.xlsm,.xltx,.xltm"
+            className="hidden"
+            onChange={(e) => {
+              const file = e.target.files?.[0]
+              if (file) importMut.mutate(file)
+            }}
+          />
+          <button
+            onClick={() => fileInputRef.current?.click()}
+            disabled={importMut.isPending}
+            className="flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold bg-[var(--bg-hover)] text-[var(--text)] border border-[var(--border)] hover:bg-[var(--border)] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+          >
+            <Upload size={14} /> {importMut.isPending ? 'Importing…' : 'Import Excel'}
+          </button>
           <button
             onClick={() => exportExcel()}
             className="flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold bg-[var(--bg-hover)] text-[var(--text)] border border-[var(--border)] hover:bg-[var(--border)] transition-colors"

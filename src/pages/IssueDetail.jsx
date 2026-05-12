@@ -77,8 +77,6 @@ export default function IssueDetail() {
 
   const riskClass   = RISK_TAILWIND[issue.risk_rating]   || 'bg-slate-100 text-slate-600'
   const statusClass = STATUS_TAILWIND[issue.status]       || 'bg-slate-100 text-slate-600'
-  const activeStatusClass = STATUS_TAILWIND[issue.status] || ''
-
   return (
     <motion.div
       initial={{ opacity: 0, y: 8 }}
@@ -175,7 +173,7 @@ export default function IssueDetail() {
           </p>
           <div className="grid grid-cols-2 gap-4">
             <Field label="Responsible Officer" value={issue.responsible_officer} />
-            <Field label="Root Cause"          value={issue.root_cause} />
+            <Field label="Category / Root Cause" value={issue.root_cause} />
             <Field label="Date Raised"         value={issue.date_raised?.slice(0, 10)} mono />
             <Field label="Target Date"         value={issue.target_date?.slice(0, 10)} mono />
             <Field label="Actual Close Date"   value={issue.actual_close_date?.slice(0, 10)} mono />

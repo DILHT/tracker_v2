@@ -118,12 +118,11 @@ export default function IssueForm({ open, initial = {}, onSave, onClose, loading
           {/* Row 1 — Ref # and Department */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <Input
-              label="Ref # *"
+              label="Reference No. (optional)"
               name="ref_number"
               value={form.ref_number}
               onChange={handle}
-              required
-              placeholder="e.g. DC1, FIN2"
+              placeholder="Leave blank to auto-generate"
             />
             <Select
               label="Department *"
@@ -190,7 +189,7 @@ export default function IssueForm({ open, initial = {}, onSave, onClose, loading
                 <option key={r} value={r}>{r.charAt(0).toUpperCase() + r.slice(1)}</option>
               ))}
             </Select>
-            <Select label="Root Cause" name="root_cause" value={form.root_cause} onChange={handle}>
+            <Select label="Category / Root Cause" name="root_cause" value={form.root_cause} onChange={handle}>
               <option value="">Select</option>
               {ROOT_CAUSES.map(r => <option key={r} value={r}>{r}</option>)}
             </Select>

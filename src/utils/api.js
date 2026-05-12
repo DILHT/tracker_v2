@@ -44,6 +44,14 @@ export const fetchDepartmentStats = () => api.get('/dashboard/department-stats')
 export const seedData = () => api.post('/import/seed').then(r => r.data)
 
 // ── Export — uses fetch directly so it can trigger a download ─
+export const importIssuesExcel = (file) => {
+  const form = new FormData()
+  form.append('file', file)
+  return api.post('/import/issues-excel', form, {
+    headers: { 'Content-Type': 'multipart/form-data' },
+  }).then(r => r.data)
+}
+
 export const exportExcel = async (department = null, opts = {}) => {
   const { data: { session } } = await supabase.auth.getSession()
   if (!session) return

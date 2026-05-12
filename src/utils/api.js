@@ -45,11 +45,26 @@ export const seedData = () => api.post('/import/seed').then(r => r.data)
 
 // ── Export — uses fetch directly so it can trigger a download ─
 export const importIssuesExcel = (file) => {
+  console.log('[import] upload starting', {
+    name: file?.name,
+    size: file?.size,
+    type: file?.type,
+  })
   const form = new FormData()
   form.append('file', file)
   return api.post('/import/issues-excel', form, {
     headers: { 'Content-Type': 'multipart/form-data' },
-  }).then(r => r.data)
+  }).then((r) => {
+    console.log('[import] upload success', r.data)
+    return r.data
+  }).catch((error) => {
+    console.error('[import] upload failed', {
+      message: error?.message,
+      status: error?.response?.status,
+      detail: error?.response?.data,
+    })
+    throw error
+  })
 }
 
 export const exportExcel = async (department = null, opts = {}) => {

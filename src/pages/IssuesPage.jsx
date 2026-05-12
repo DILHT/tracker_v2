@@ -64,6 +64,7 @@ export default function IssuesPage() {
   const importMut = useMutation({
     mutationFn: importIssuesExcel,
     onSuccess: (result) => {
+      console.log('[import] mutation success', result)
       qc.invalidateQueries()
       const summary = [
         `${result.created} created`,
@@ -72,11 +73,13 @@ export default function IssuesPage() {
       ].join(' · ')
       toast.success(summary)
       if (result.errors?.length) {
+        console.table(result.errors)
         toast.error(`Some rows could not be imported (${result.errors.length})`)
       }
       if (fileInputRef.current) fileInputRef.current.value = ''
     },
     onError: (error) => {
+      console.error('[import] mutation error', error)
       const message = error?.response?.data?.detail || 'Import failed'
       toast.error(message)
       if (fileInputRef.current) fileInputRef.current.value = ''
@@ -108,6 +111,7 @@ export default function IssuesPage() {
             className="hidden"
             onChange={(e) => {
               const file = e.target.files?.[0]
+              console.log('[import] file selected', file)
               if (file) importMut.mutate(file)
             }}
           />
